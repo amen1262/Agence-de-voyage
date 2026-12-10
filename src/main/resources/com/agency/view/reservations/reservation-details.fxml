@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12.0" prefWidth="720.0"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.agency.controller.reservation.ReservationDetailsController"
+      style="-fx-background-color: #f3f6fb;">
+    <padding>
+        <Insets top="22.0" right="26.0" bottom="22.0" left="26.0"/>
+    </padding>
+    <Label fx:id="titleLabel"
+           style="-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: #183153;"/>
+    <Label fx:id="clientLabel"/>
+    <Label fx:id="voyageLabel"/>
+    <Label fx:id="placesLabel"/>
+    <Label fx:id="statusLabel"/>
+
+    <HBox spacing="24.0">
+        <VBox spacing="4.0">
+            <Label text="Montant total" style="-fx-text-fill: #53657d;"/>
+            <Label fx:id="totalLabel" style="-fx-font-size: 17px; -fx-font-weight: bold;"/>
+        </VBox>
+        <VBox spacing="4.0">
+            <Label text="Déjà payé" style="-fx-text-fill: #53657d;"/>
+            <Label fx:id="paidLabel" style="-fx-font-size: 17px; -fx-font-weight: bold;"/>
+        </VBox>
+        <VBox spacing="4.0">
+            <Label text="Solde restant" style="-fx-text-fill: #53657d;"/>
+            <Label fx:id="balanceLabel" style="-fx-font-size: 17px; -fx-font-weight: bold;"/>
+        </VBox>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Label text="Historique des paiements"
+               style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #183153;"/>
+        <HBox HBox.hgrow="ALWAYS"/>
+        <Button fx:id="refreshButton" text="Actualiser" onAction="#refreshDetails"/>
+        <Button fx:id="invoiceButton" text="Générer la facture" onAction="#generateInvoice"/>
+        <Button fx:id="addPaymentButton" text="Enregistrer un paiement" onAction="#addPayment"
+                style="-fx-background-color: #2457a7; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+    <TableView fx:id="paymentTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="paymentIdColumn" text="Réf." prefWidth="65.0"/>
+            <TableColumn fx:id="paymentDateColumn" text="Date" prefWidth="220.0"/>
+            <TableColumn fx:id="paymentAmountColumn" text="Montant" prefWidth="150.0"/>
+            <TableColumn fx:id="paymentMethodColumn" text="Mode" prefWidth="180.0"/>
+        </columns>
+    </TableView>
+    <Label fx:id="errorLabel" wrapText="true" minHeight="22.0"
+           style="-fx-text-fill: #b42318;"/>
+</VBox>

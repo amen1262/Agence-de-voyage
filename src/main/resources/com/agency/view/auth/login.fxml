@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="14.0"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.agency.controller.auth.LoginController"
+      style="-fx-background-color: #f3f6fb;">
+    <padding>
+        <Insets top="36.0" right="28.0" bottom="36.0" left="28.0"/>
+    </padding>
+    <VBox alignment="CENTER_LEFT" spacing="12.0" maxWidth="380.0"
+          style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 32;">
+        <Label text="Agence de Voyage"
+               style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #183153;"/>
+        <Label text="Connectez-vous à votre espace professionnel"
+               wrapText="true" style="-fx-text-fill: #53657d;"/>
+
+        <Label text="Nom d'utilisateur"/>
+        <TextField fx:id="usernameField" promptText="Votre nom d'utilisateur"
+                   maxWidth="Infinity" onAction="#handleLogin"/>
+
+        <Label text="Mot de passe"/>
+        <PasswordField fx:id="passwordField" promptText="Votre mot de passe"
+                       maxWidth="Infinity" onAction="#handleLogin"/>
+
+        <Label fx:id="errorLabel" wrapText="true" minHeight="18.0"
+               style="-fx-text-fill: #b42318;"/>
+        <Button fx:id="loginButton" text="Se connecter" onAction="#handleLogin"
+                defaultButton="true" maxWidth="Infinity"
+                style="-fx-background-color: #2457a7; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 16;"/>
+    </VBox>
+</VBox>

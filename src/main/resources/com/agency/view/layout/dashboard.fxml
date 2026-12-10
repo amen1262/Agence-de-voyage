@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.agency.controller.dashboard.DashboardController"
+            style="-fx-background-color: #f3f6fb;">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="14.0"
+              style="-fx-background-color: white; -fx-border-color: transparent transparent #dce3ed transparent;">
+            <padding>
+                <Insets top="14.0" right="22.0" bottom="14.0" left="22.0"/>
+            </padding>
+            <Label text="Agence de Voyage"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #183153;"/>
+            <HBox HBox.hgrow="ALWAYS"/>
+            <Label fx:id="welcomeLabel" style="-fx-text-fill: #34445a; -fx-font-weight: bold;"/>
+            <Label fx:id="roleLabel" style="-fx-text-fill: #53657d;"/>
+            <Button text="Se déconnecter" onAction="#handleLogout"/>
+        </HBox>
+    </top>
+    <left>
+        <VBox spacing="8.0" prefWidth="220.0"
+              style="-fx-background-color: #183153;">
+            <padding>
+                <Insets top="22.0" right="14.0" bottom="22.0" left="14.0"/>
+            </padding>
+            <Label text="MENU"
+                   style="-fx-text-fill: #a9bad1; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+            <Button text="Tableau de bord" onAction="#showDashboard" maxWidth="Infinity"
+                    style="-fx-background-color: #29486f; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;"/>
+            <Button text="Clients" onAction="#showClients" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;"/>
+            <Button text="Voyages" onAction="#showVoyages" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;"/>
+            <Button text="Réservations" onAction="#showReservations" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;"/>
+            <Button fx:id="statisticsButton" text="Statistiques" onAction="#showStatistics" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;"/>
+            <Button fx:id="usersButton" text="Comptes des agents" onAction="#showUsers" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;"/>
+        </VBox>
+    </left>
+    <center>
+        <StackPane fx:id="contentArea" minWidth="0.0" minHeight="0.0">
+            <padding>
+                <Insets top="28.0" right="32.0" bottom="28.0" left="32.0"/>
+            </padding>
+        </StackPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="16.0" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.agency.controller.dashboard.HomeController"
+      style="-fx-background-color: #f3f6fb;">
+    <padding>
+        <Insets top="8.0" right="8.0" bottom="8.0" left="8.0"/>
+    </padding>
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <VBox spacing="4.0">
+            <Label fx:id="greetingLabel" text="Tableau de bord"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #183153;"/>
+            <Label text="Vue d'ensemble de l'activité de l'agence."
+                   style="-fx-text-fill: #53657d;"/>
+        </VBox>
+        <HBox HBox.hgrow="ALWAYS"/>
+        <Button fx:id="refreshButton" text="Actualiser" onAction="#refresh"/>
+    </HBox>
+
+    <HBox spacing="12.0">
+        <VBox spacing="6.0" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16;">
+            <Label text="Clients enregistrés" style="-fx-text-fill: #53657d;"/>
+            <Label fx:id="clientCountLabel" text="—"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #183153;"/>
+        </VBox>
+        <VBox spacing="6.0" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16;">
+            <Label text="Réservations confirmées" style="-fx-text-fill: #53657d;"/>
+            <Label fx:id="reservationCountLabel" text="—"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #16803c;"/>
+        </VBox>
+        <VBox spacing="6.0" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16;">
+            <Label text="Voyages actifs" style="-fx-text-fill: #53657d;"/>
+            <Label fx:id="voyageCountLabel" text="—"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2457a7;"/>
+        </VBox>
+    </HBox>
+
+    <Label fx:id="statusLabel" minHeight="20.0" style="-fx-text-fill: #53657d;"/>
+
+    <HBox spacing="14.0" VBox.vgrow="ALWAYS">
+        <VBox spacing="8.0" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 14;">
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+                <Label text="Réservations récentes"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #183153;"/>
+                <HBox HBox.hgrow="ALWAYS"/>
+                <Button text="Toutes les réservations" onAction="#showReservations"/>
+            </HBox>
+            <TableView fx:id="reservationTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="reservationClientColumn" text="Client" prefWidth="125.0"/>
+                    <TableColumn fx:id="reservationDestinationColumn" text="Destination" prefWidth="125.0"/>
+                    <TableColumn fx:id="reservationDateColumn" text="Réservée le" prefWidth="135.0"/>
+                    <TableColumn fx:id="reservationAmountColumn" text="Total" prefWidth="100.0"/>
+                    <TableColumn fx:id="reservationStatusColumn" text="Statut" prefWidth="85.0"/>
+                </columns>
+            </TableView>
+        </VBox>
+        <VBox spacing="8.0" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 14;">
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+                <Label text="Prochains voyages"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #183153;"/>
+                <HBox HBox.hgrow="ALWAYS"/>
+                <Button text="Tous les voyages" onAction="#showVoyages"/>
+            </HBox>
+            <TableView fx:id="voyageTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="voyageDestinationColumn" text="Destination" prefWidth="135.0"/>
+                    <TableColumn fx:id="voyageDateColumn" text="Départ" prefWidth="95.0"/>
+                    <TableColumn fx:id="voyageAvailabilityColumn" text="Places libres" prefWidth="90.0"/>
+                    <TableColumn fx:id="voyagePriceColumn" text="Prix" prefWidth="100.0"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Label text="Accès rapide :" style="-fx-text-fill: #53657d; -fx-font-weight: bold;"/>
+        <Button text="Clients" onAction="#showClients"/>
+        <Button text="Voyages" onAction="#showVoyages"/>
+        <Button text="Réservations" onAction="#showReservations"/>
+    </HBox>
+</VBox>

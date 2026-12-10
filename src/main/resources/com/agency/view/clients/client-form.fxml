@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12.0" prefWidth="460.0"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.agency.controller.client.ClientFormController"
+      style="-fx-background-color: white;">
+    <padding>
+        <Insets top="24.0" right="28.0" bottom="24.0" left="28.0"/>
+    </padding>
+    <Label text="Informations du client"
+           style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #183153;"/>
+
+    <Label text="Nom *"/>
+    <TextField fx:id="lastNameField" promptText="Nom de famille" maxWidth="Infinity"/>
+
+    <Label text="Prénom *"/>
+    <TextField fx:id="firstNameField" promptText="Prénom" maxWidth="Infinity"/>
+
+    <Label text="Email *"/>
+    <TextField fx:id="emailField" promptText="nom@exemple.com" maxWidth="Infinity"/>
+
+    <Label text="Téléphone *"/>
+    <TextField fx:id="phoneField" promptText="+216 12 345 678" maxWidth="Infinity"/>
+
+    <Label text="Adresse"/>
+    <TextField fx:id="addressField" promptText="Adresse (facultatif)" maxWidth="Infinity"/>
+
+    <Label fx:id="errorLabel" wrapText="true" minHeight="18.0"
+           style="-fx-text-fill: #b42318;"/>
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Button text="Annuler" onAction="#cancel"/>
+        <Button fx:id="saveButton" text="Enregistrer" onAction="#saveClient" defaultButton="true"
+                style="-fx-background-color: #2457a7; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+</VBox>

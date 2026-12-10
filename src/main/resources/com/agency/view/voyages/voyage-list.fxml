@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.agency.controller.voyage.VoyageController"
+            style="-fx-background-color: #f3f6fb;">
+    <top>
+        <VBox spacing="14.0">
+            <Label text="Gestion des voyages"
+                   style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #183153;"/>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <TextField fx:id="searchField" promptText="Rechercher par destination ou description"
+                           HBox.hgrow="ALWAYS"/>
+                <Button fx:id="searchButton" text="Rechercher" onAction="#searchVoyages"/>
+                <Button fx:id="refreshButton" text="Actualiser" onAction="#refreshVoyages"/>
+                <Button fx:id="addButton" text="Ajouter un voyage" onAction="#addVoyage"
+                        style="-fx-background-color: #2457a7; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </HBox>
+            <Label fx:id="statusLabel" text="Chargement des voyages..."
+                   style="-fx-text-fill: #53657d;"/>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="voyageTable">
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID" prefWidth="48.0"/>
+                <TableColumn fx:id="destinationColumn" text="Destination" prefWidth="115.0"/>
+                <TableColumn fx:id="descriptionColumn" text="Description" prefWidth="150.0"/>
+                <TableColumn fx:id="departureDateColumn" text="Départ" prefWidth="90.0"/>
+                <TableColumn fx:id="returnDateColumn" text="Retour" prefWidth="90.0"/>
+                <TableColumn fx:id="priceColumn" text="Prix" prefWidth="75.0"/>
+                <TableColumn fx:id="capacityColumn" text="Capacité" prefWidth="75.0"/>
+                <TableColumn fx:id="reservedColumn" text="Réservées" prefWidth="75.0"/>
+                <TableColumn fx:id="availableColumn" text="Disponibles" prefWidth="80.0"/>
+                <TableColumn fx:id="statusColumn" text="Statut" prefWidth="80.0"/>
+                <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="155.0"/>
+            </columns>
+        </TableView>
+    </center>
+    <padding>
+        <Insets top="24.0" right="28.0" bottom="24.0" left="28.0"/>
+    </padding>
+</BorderPane>

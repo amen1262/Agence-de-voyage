@@ -1,0 +1,57 @@
+# Maven build output
+target/
+dependency-reduced-pom.xml
+release.properties
+pom.xml.releaseBackup
+pom.xml.tag
+pom.xml.next
+
+# Java runtime and compiler artifacts
+*.class
+hs_err_pid*
+replay_pid*
+.kotlin
+
+# Local secrets and environment-specific configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+src/main/java/com/agency/resources/db.properties
+*.local.properties
+*.local.yml
+*.local.yaml
+
+# IntelliJ IDEA user-specific configuration
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# Other IDE metadata
+.vscode/
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+
+# Logs and temporary/editor files
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db

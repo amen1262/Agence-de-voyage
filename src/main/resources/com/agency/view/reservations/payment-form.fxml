@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12.0" prefWidth="420.0"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.agency.controller.reservation.PaymentFormController"
+      style="-fx-background-color: white;">
+    <padding>
+        <Insets top="24.0" right="28.0" bottom="24.0" left="28.0"/>
+    </padding>
+    <Label text="Enregistrer un paiement"
+           style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #183153;"/>
+    <Label fx:id="reservationLabel" wrapText="true"/>
+
+    <Label text="Montant *"/>
+    <TextField fx:id="amountField" promptText="Ex. 250,00" maxWidth="Infinity"/>
+
+    <Label text="Mode de paiement *"/>
+    <ComboBox fx:id="methodComboBox" maxWidth="Infinity"/>
+
+    <Label fx:id="errorLabel" wrapText="true" minHeight="24.0"
+           style="-fx-text-fill: #b42318;"/>
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Button text="Annuler" onAction="#cancel"/>
+        <Button fx:id="saveButton" text="Enregistrer" onAction="#savePayment" defaultButton="true"
+                style="-fx-background-color: #2457a7; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+</VBox>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="16.0" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.agency.controller.dashboard.StatisticsController"
+      style="-fx-background-color: #f3f6fb;">
+    <padding>
+        <Insets top="8.0" right="8.0" bottom="8.0" left="8.0"/>
+    </padding>
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <Label text="Statistiques commerciales"
+               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #183153;"/>
+        <HBox HBox.hgrow="ALWAYS"/>
+        <Label text="Du"/>
+        <DatePicker fx:id="fromDatePicker" prefWidth="140.0"/>
+        <Label text="Au"/>
+        <DatePicker fx:id="toDatePicker" prefWidth="140.0"/>
+        <Button fx:id="applyButton" text="Appliquer" onAction="#applyFilters"
+                style="-fx-background-color: #2457a7; -fx-text-fill: white;"/>
+        <Button fx:id="refreshButton" text="Actualiser" onAction="#refreshStatistics"/>
+    </HBox>
+    <HBox alignment="CENTER_RIGHT" spacing="8.0">
+        <Label text="Exporter le rapport :"/>
+        <Button fx:id="exportCsvButton" text="CSV" onAction="#exportCsv" disable="true"/>
+        <Button fx:id="exportPdfButton" text="PDF" onAction="#exportPdf" disable="true"/>
+    </HBox>
+
+    <Label fx:id="statusLabel" minHeight="22.0" style="-fx-text-fill: #53657d;"/>
+    <Label text="Les réservations sont comptées selon leur date de création ; les encaissements selon la date de chaque paiement."
+           wrapText="true" style="-fx-text-fill: #53657d;"/>
+
+    <HBox spacing="12.0">
+        <VBox spacing="6.0" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16;">
+            <Label text="Réservations" style="-fx-text-fill: #53657d;"/>
+            <Label fx:id="reservationCountLabel" text="—"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #183153;"/>
+        </VBox>
+        <VBox spacing="6.0" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16;">
+            <Label text="Confirmées" style="-fx-text-fill: #53657d;"/>
+            <Label fx:id="confirmedCountLabel" text="—"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #16803c;"/>
+        </VBox>
+        <VBox spacing="6.0" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16;">
+            <Label text="Annulées" style="-fx-text-fill: #53657d;"/>
+            <Label fx:id="cancelledCountLabel" text="—"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #b42318;"/>
+        </VBox>
+        <VBox spacing="6.0" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16;">
+            <Label text="Montant réservé" style="-fx-text-fill: #53657d;"/>
+            <Label fx:id="reservedAmountLabel" text="—"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #183153;"/>
+        </VBox>
+        <VBox spacing="6.0" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16;">
+            <Label text="Montant encaissé" style="-fx-text-fill: #53657d;"/>
+            <Label fx:id="receivedAmountLabel" text="—"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2457a7;"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="14.0" VBox.vgrow="ALWAYS">
+        <VBox spacing="8.0" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 14;">
+            <Label text="Réservations et encaissements par destination"
+                   style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #183153;"/>
+            <BarChart fx:id="destinationChart" VBox.vgrow="ALWAYS" animated="false"
+                      categoryGap="18.0" barGap="4.0" legendVisible="true">
+                <xAxis>
+                    <CategoryAxis fx:id="destinationAxis" label="Destination"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis fx:id="destinationAmountAxis" label="Montant (TND)" forceZeroInRange="true"/>
+                </yAxis>
+            </BarChart>
+        </VBox>
+        <VBox spacing="8.0" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 14;">
+            <Label text="Évolution mensuelle"
+                   style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #183153;"/>
+            <LineChart fx:id="monthlyChart" VBox.vgrow="ALWAYS" animated="false"
+                       createSymbols="true" legendVisible="true">
+                <xAxis>
+                    <CategoryAxis fx:id="monthAxis" label="Mois"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis fx:id="monthlyAmountAxis" label="Montant (TND)" forceZeroInRange="true"/>
+                </yAxis>
+            </LineChart>
+        </VBox>
+    </HBox>
+</VBox>
