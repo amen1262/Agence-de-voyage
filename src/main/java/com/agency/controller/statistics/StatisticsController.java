@@ -1,4 +1,4 @@
-package com.agency.controller.dashboard;
+package com.agency.controller.statistics;
 
 import com.agency.exception.BusinessException;
 import com.agency.exception.DataAccessException;

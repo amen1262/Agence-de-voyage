@@ -13,7 +13,7 @@
 
 <VBox spacing="16.0" xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.agency.controller.dashboard.StatisticsController"
+      fx:controller="com.agency.controller.statistics.StatisticsController"
       style="-fx-background-color: #f3f6fb;">
     <padding>
         <Insets top="8.0" right="8.0" bottom="8.0" left="8.0"/>

@@ -29,8 +29,7 @@ public class AuthService {
             throw new BusinessException(BAD_CREDENTIALS);
         }
 
-        // Vérifié APRÈS le mot de passe : on ne révèle pas qu'un compte
-        // est désactivé à quelqu'un qui ne connaît pas son mot de passe.
+
         if (!user.isActive()) {
             throw new BusinessException("Ce compte est désactivé. Contactez l'administrateur.");
         }
